@@ -17,7 +17,7 @@ function asherSVG(pose = 'stand', size = 140) {
     return `<path d="M${f(x1)} ${f(y1)} Q${f(mx)} ${f(my)} ${f(x2)} ${f(y2)}" stroke-width="${w}"/>`;
   };
   // Open loop hand (a circle that doesn't quite close, like the sketch)
-  const hand = (x, y, r = 4.6) => `<path d="M${f(x + r * 0.9)} ${f(y - r * 0.4)} A${r} ${r} 0 1 0 ${f(x + r * 0.5)} ${f(y + r * 0.85)}" class="fill"/>`;
+  const hand = (x, y, r = 3.4) => `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${INK}" stroke="none"/>`;
 
   // Messy scribble curls: one continuous pen line looping around an oval, with every loop a
   // different size, stretch, tilt and distance from the head, like the hand-drawn sketches.
@@ -28,9 +28,9 @@ function asherSVG(pose = 'stand', size = 140) {
       const count = p ? Math.round(n * 0.55) : n;   // second pass is lighter
       for (let i = 0; i < count; i++) {
         const ang = (a0 + (a1 - a0) * (i + rnd() * 0.8) / count) * Math.PI / 180;
-        const out = (p ? 1 : 5) + rnd() * 6;                      // how far the loop sits from the head
+        const out = (p ? 1 : 3) + rnd() * 3.5;                      // how far the loop sits from the head
         const c0 = cx + (rx + out) * Math.cos(ang), c1 = cy + (ry + out) * Math.sin(ang);
-        const r = 3.5 + rnd() * 5.5, e = 0.6 + rnd() * 0.7, tilt = rnd() * Math.PI;
+        const r = 2.6 + rnd() * 3.4, e = 0.6 + rnd() * 0.7, tilt = rnd() * Math.PI;
         const start = rnd() * Math.PI * 2, turns = 1.05 + rnd() * 0.6, steps = 16;
         for (let k = 0; k <= steps; k++) {
           const t = start + (k / steps) * turns * Math.PI * 2;
@@ -65,23 +65,24 @@ function asherSVG(pose = 'stand', size = 140) {
   s += `<path d="M${cx - 6} ${hy + 30} C${cx - 14} ${hy + 40} ${cx - 23} ${hy + 58} ${cx - 22} ${hy + 72} C${cx - 21} ${hy + 81} ${cx + 23} ${hy + 81} ${cx + 24} ${hy + 72} C${cx + 25} ${hy + 58} ${cx + 16} ${hy + 40} ${cx + 8} ${hy + 30}" class="fill" stroke-width="2.3"/>`;
   [44, 55, 66].forEach(dy => { s += `<circle cx="${cx + 1}" cy="${hy + dy}" r="1.4" fill="${INK}" stroke="none"/>`; });
   // arms + loop hands
-  s += line(shL[0], shL[1], hl[0], hl[1]) + hand(hl[0] - 4, hl[1] + 1);
-  s += line(shR[0], shR[1], hr[0], hr[1]) + hand(hr[0] + 4, hr[1]);
+  s += line(shL[0], shL[1], hl[0], hl[1]) + hand(hl[0] - 2, hl[1] + 1);
+  s += line(shR[0], shR[1], hr[0], hr[1]) + hand(hr[0] + 2, hr[1]);
   // legs, one little square pant cuff (like the sketch), big feet
   s += line(cx - 8, hy + 80, cx - 10, hy + 98) + line(cx + 10, hy + 79, cx + 13, hy + 98);
   s += `<rect x="${cx - 16}" y="${hy + 91}" width="11" height="10" rx="1.5" class="fill" stroke-width="2"/>`;
+  s += `<path d="M${cx - 25} ${hy + 107} L${cx - 24} ${hy + 117} L${cx - 15} ${hy + 117} L${cx - 15} ${hy + 105}" class="fill" stroke-width="2.1"/>`;   // left heel
+  s += `<path d="M${cx + 11} ${hy + 106} L${cx + 11} ${hy + 118} L${cx + 20} ${hy + 118} L${cx + 21} ${hy + 109}" class="fill" stroke-width="2.1"/>`;  // right heel
   s += `<path d="M${cx - 16} ${hy + 98} C${cx - 44} ${hy + 80} ${cx - 66} ${hy + 96} ${cx - 56} ${hy + 112} C${cx - 46} ${hy + 124} ${cx - 18} ${hy + 114} ${cx - 12} ${hy + 102}" class="fill" stroke-width="2.3"/>`;
   s += `<path d="M${cx + 10} ${hy + 99} C${cx + 32} ${hy + 90} ${cx + 66} ${hy + 94} ${cx + 66} ${hy + 107} C${cx + 66} ${hy + 119} ${cx + 24} ${hy + 117} ${cx + 9} ${hy + 106} Z" class="fill" stroke-width="2.3"/>`;
 
   s += '</g>';
   // hair behind head (wraps down the sides, around where the ears are)
-  s += curls(cx, hy + 2, 30, 24, 122, 418, 26, 2);
+  s += curls(cx, hy + 2, 30, 24, 145, 395, 34, 2);
   // face: a wide oval
   s += `<ellipse cx="${cx}" cy="${hy + 2}" rx="30" ry="24" class="fill" stroke-width="2.3"/>`;
   // little round ears peeking out low on each side, with a few curls over and around them
-  s += curls(cx, hy + 2, 33, 27, 105, 125, 2, 1) + curls(cx, hy + 2, 33, 27, 55, 75, 2, 1);   // curls below the ears
-  s += `<circle cx="${cx - 31}" cy="${hy + 13}" r="3.6" class="fill" stroke-width="1.9"/>`;           // small round ears,
-  s += `<circle cx="${cx + 31}" cy="${hy + 14}" r="3.6" class="fill" stroke-width="1.9"/>`;           // tucked in the curls
+  s += `<circle cx="${cx - 31}" cy="${hy + 10}" r="2.5" class="fill" stroke-width="1.9"/>`;           // small round ears,
+  s += `<circle cx="${cx + 31}" cy="${hy + 11}" r="2.5" class="fill" stroke-width="1.9"/>`;           // tucked in the curls
   // a few curls spilling onto the forehead
   s += curls(cx + 4, hy - 4, 16, 18, 215, 330, 4, 1);
   // eyes + little brow ticks
