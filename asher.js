@@ -17,7 +17,7 @@ function asherSVG(pose = 'stand', size = 140) {
     return `<path d="M${f(x1)} ${f(y1)} Q${f(mx)} ${f(my)} ${f(x2)} ${f(y2)}" stroke-width="${w}"/>`;
   };
   // Open loop hand (a circle that doesn't quite close, like the sketch)
-  const hand = (x, y, r = 3.4) => `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${INK}" stroke="none"/>`;
+  const hand = (x, y, r = 4.5) => `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${INK}" stroke="none"/>`;
 
   // Messy scribble curls: one continuous pen line looping around an oval, with every loop a
   // different size, stretch, tilt and distance from the head, like the hand-drawn sketches.
@@ -67,16 +67,16 @@ function asherSVG(pose = 'stand', size = 140) {
   // shirt (narrow at the neck, wide at the bottom) + 3 buttons
   s += `<path d="M${cx - 6} ${hy + 30} C${cx - 14} ${hy + 40} ${cx - 23} ${hy + 58} ${cx - 22} ${hy + 72} C${cx - 21} ${hy + 81} ${cx + 23} ${hy + 81} ${cx + 24} ${hy + 72} C${cx + 25} ${hy + 58} ${cx + 16} ${hy + 40} ${cx + 8} ${hy + 30}" class="fill" stroke-width="2.3"/>`;
   [44, 55, 66].forEach(dy => { s += `<circle cx="${cx + 1}" cy="${hy + dy}" r="1.4" fill="${INK}" stroke="none"/>`; });
-  // arms + loop hands
-  // legs, one little square pant cuff (like the sketch), big feet
-  s += line(cx - 8, hy + 80, cx - 10, hy + 98) + line(cx + 10, hy + 79, cx + 13, hy + 98);
-  s += `<rect x="${cx - 16}" y="${hy + 91}" width="11" height="10" rx="1.5" class="fill" stroke-width="2"/>`;
+  // legs, little square pant cuffs, big feet (the right foot is a mirror of the left)
+  s += line(cx - 8, hy + 80, cx - 10, hy + 98) + line(cx + 11, hy + 80, cx + 13, hy + 98);
   s += `<path d="M${cx - 16} ${hy + 98} C${cx - 44} ${hy + 80} ${cx - 66} ${hy + 96} ${cx - 56} ${hy + 112} C${cx - 46} ${hy + 124} ${cx - 18} ${hy + 114} ${cx - 12} ${hy + 102}" class="fill" stroke-width="2.3"/>`;
   s += `<path d="M${cx + 19} ${hy + 98} C${cx + 47} ${hy + 80} ${cx + 69} ${hy + 96} ${cx + 59} ${hy + 112} C${cx + 49} ${hy + 124} ${cx + 21} ${hy + 114} ${cx + 15} ${hy + 102}" class="fill" stroke-width="2.3"/>`;  // right foot: mirror of the left
 
+  s += `<rect x="${cx - 16}" y="${hy + 91}" width="11" height="10" rx="1.5" class="fill" stroke-width="2"/>`;
+  s += `<rect x="${cx + 8}" y="${hy + 91}" width="11" height="10" rx="1.5" class="fill" stroke-width="2"/>`;  // mirror of the left cuff
   s += '</g>';
   // hair behind head (wraps down the sides, around where the ears are)
-  s += curls(cx, hy + 2, 31, 25, 145, 395, 36, 2);
+  s += curls(cx, hy + 2, 31, 25, 133, 407, 39, 2);
   // face: a wide oval
   s += `<ellipse cx="${cx}" cy="${hy + 2}" rx="30" ry="24" class="fill" stroke-width="2.3"/>`;
   // little round ears peeking out low on each side, with a few curls over and around them
@@ -84,11 +84,10 @@ function asherSVG(pose = 'stand', size = 140) {
   s += `<circle cx="${cx + 32}" cy="${hy + 11}" r="2.5" class="fill" stroke-width="1.9"/>`;           // tucked in the curls
   // a few curls spilling onto the forehead
   s += curls(cx + 4, hy - 4, 16, 18, 215, 330, 4, 1);
-  // eyes + little brow ticks
+  // eyes
   s += `<circle cx="${cx - 13}" cy="${hy - 3}" r="2.1" fill="${INK}" stroke="none"/><circle cx="${cx + 16}" cy="${hy - 1}" r="2.1" fill="${INK}" stroke="none"/>`;
-  s += line(cx - 16, hy - 9, cx - 10, hy - 10, 1.8) + line(cx + 13, hy - 7, cx + 19, hy - 6, 1.8);
-  // sideways smile (to the left of the nose) with a tiny tick at the end
-  s += `<path d="M${cx - 20} ${hy + 8} Q${cx + 2} ${hy + 22} ${cx + 23} ${hy + 8}" stroke-width="2.1"/>` + `<path d="M${cx - 23} ${hy + 4} Q${cx - 25} ${hy + 8} ${cx - 22} ${hy + 12}" stroke-width="1.8"/>` + `<path d="M${cx + 26} ${hy + 4} Q${cx + 28} ${hy + 8} ${cx + 25} ${hy + 12}" stroke-width="1.8"/>`;
+  // wide smile on both sides of the nose, with little upturned cheeks at each end
+  s += `<path d="M${cx - 20} ${hy + 8} Q${cx + 2} ${hy + 22} ${cx + 23} ${hy + 8}" stroke-width="2.1"/>` + `<path d="M${cx - 27} ${hy + 5} Q${cx - 23} ${hy + 11} ${cx - 18} ${hy + 5}" stroke-width="1.8"/>` + `<path d="M${cx + 21} ${hy + 5} Q${cx + 26} ${hy + 11} ${cx + 30} ${hy + 5}" stroke-width="1.8"/>`;
   // the long nose, hanging down past the chin
   s += `<path d="M${cx + 1} ${hy - 2} C${cx - 6} ${hy + 10} ${cx - 10} ${hy + 24} ${cx - 4} ${hy + 33} C${cx + 2} ${hy + 39} ${cx + 13} ${hy + 35} ${cx + 13} ${hy + 25} C${cx + 13} ${hy + 14} ${cx + 8} ${hy + 5} ${cx + 4} ${hy - 2}" class="fill" stroke-width="2.3"/>`;
   // ── props and extras per pose ──
