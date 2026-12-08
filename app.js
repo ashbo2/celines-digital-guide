@@ -144,7 +144,7 @@ function viewHome() {
     const first = list[0];
     return `<div class="page welcome">
       <h1 style="text-align:center">Welcome, Celine!</h1>
-      ${asherSays('wave', `<strong>Hi Mom!</strong> I made this guide just for you. Each lesson takes about 5 minutes. There's no rush, and you can't break anything. I'll be here the whole way.`, { size: 170, cls: 'big' })}
+      ${asherSays('wave', `<strong>Hi Mom!</strong> I made this guide just for you. Each lesson takes about 5 minutes. There's no rush, and you can't break anything. I'll be here the whole way.`, { size: 220, cls: 'big' })}
       <a class="big-start" href="#/lesson/${first.id}">Start my first lesson &#8594;</a>
       <p style="text-align:center;margin-top:30px"><a href="#/howto">Or, if you're stuck on something right now: How do I&hellip;?</a></p>
     </div>`;
@@ -154,7 +154,7 @@ function viewHome() {
   return `
   <div class="page">
     <h1>Welcome back, Celine!</h1>
-    ${asherSays('wave', c ? `Hi Mom! Ready for the next one? It's waiting for you below.` : `Hi Mom! You finished every lesson. I'm so proud of you!`, { size: 110 })}
+    ${asherSays('wave', c ? `Hi Mom! Ready for the next one? It's waiting for you below.` : `Hi Mom! You finished every lesson. I'm so proud of you!`, { size: 140 })}
     ${c ? `<a class="next-card" href="#/lesson/${c.lesson.id}${c.page > 1 ? '/' + c.page : ''}">
         <span class="nc-label">${c.page > 1 ? 'Pick up where you left off' : 'Your next lesson'}</span>
         <span class="nc-title">${esc(c.lesson.title)}</span>
@@ -216,10 +216,10 @@ function viewLesson(id, pageArg) {
     <div class="crumb"><a href="#/learn">My lessons</a> &middot; Level ${l.mi + 1}: ${esc(l.module.title)} &middot; Lesson ${l.li + 1} of ${l.module.lessons.length}</div>
     <h1>${esc(l.title)}</h1>
     ${dots}
-    ${page === 1 && l.big ? asherSays('present', esc(l.big), { label: 'The big idea', size: 115, cls: 'idea' }) : ''}
+    ${page === 1 && l.big ? asherSays('present', esc(l.big), { label: 'The big idea', size: 150, cls: 'idea' }) : ''}
     <div class="readbar"><button class="bar-btn" id="read-btn" data-action="read">&#128266; Read this page to me</button></div>
     <div class="lesson-body" data-readable>${pages[page - 1]}</div>
-    ${last && page > 1 ? asherSays('cheer', next ? `That's the last part, Mom! Tap <strong>Done</strong> when you're ready.` : `You reached the very last lesson. Wonderful!`, { size: 90, cls: 'cheer' }) : ''}
+    ${last && page > 1 ? asherSays('cheer', next ? `That's the last part, Mom! Tap <strong>Done</strong> when you're ready.` : `You reached the very last lesson. Wonderful!`, { size: 120, cls: 'cheer' }) : ''}
     <div class="lesson-nav">${back}${fwd}</div>
     ${isDone(id) ? `<p class="done-note">&#10003; You've finished this lesson before. Visit it again any time.</p>` : ''}
   </div>`;
@@ -249,7 +249,7 @@ function viewHowto() {
   const examples = ['How do I pay my electric bill?', 'The words are too small', 'Someone called saying they’re my bank', 'I can’t find something I downloaded'];
   return `<div class="page">
     <h1>How do I&hellip;?</h1>
-    ${asherSays('think', `What do you need help with, Mom? Type your question in your own words &mdash; a full sentence is fine. Or pick from the list below.`, { size: 100 })}
+    ${asherSays('think', `What do you need help with, Mom? Type your question in your own words &mdash; a full sentence is fine. Or pick from the list below.`, { size: 130 })}
     <form class="search-row" id="task-form" role="search" onsubmit="return false">
       <input class="search-box" id="task-search" type="search" placeholder="Type your question here" autocomplete="off" aria-label="Type your question">
       <button class="bar-btn primary search-go" type="submit">&#128269; Search</button>
@@ -393,7 +393,7 @@ document.addEventListener('click', e => {
       t.classList.add('nudge');
       let n = quiz.querySelector('.nudge-line');
       if (!n) { n = document.createElement('div'); n.className = 'quiz-feedback nudge-fb nudge-line'; quiz.querySelector('.quiz-options').after(n); }
-      n.innerHTML = asherSays('think', 'Not quite that one, and that’s okay! Have another look and try a different answer.', { size: 60, cls: 'mini' });
+      n.innerHTML = asherSays('think', 'Not quite that one, and that’s okay! Have another look and try a different answer.', { size: 80, cls: 'mini' });
     }
     return;
   }

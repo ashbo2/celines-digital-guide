@@ -8,7 +8,7 @@ A training site and reference guide for using a computer and iPhone confidently.
 |---|---|
 | `index.html` | Page shell: top bar (Home, text size) and the list of content files to load |
 | `app.js` | Navigation, saved progress, text size, read-aloud, "think it through" questions, "Can you spot it?" screens |
-| `asher.js` | Asher, the hand-drawn helper (drawn as SVG in code from Asher's sketches). `asherSVG(pose)` and `asherSays(pose, text)`; poses: wave, present, point, think, cheer, phone, stand |
+| `asher.js` | Asher, the helper: Asher's own drawing traced into vector lines. Poses only move the arms and hands. `asherSVG(pose)` and `asherSays(pose, text)`; poses: wave, present, point, think, cheer, phone, stand |
 | `search.js` | "How do I…?" search: handles full-sentence questions, everyday words (`SEARCH_SYNONYMS`, `SEARCH_PHRASES`), and small typos |
 | `styles.css` | All styling (v1 mock-screen styles at the top, v2 layout and accessibility at the bottom) |
 | `content/levels.js` | **The learning path**: 8 levels, the order of lessons in each, and each lesson's one-sentence "big idea" |
