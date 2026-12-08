@@ -7,6 +7,24 @@ const GUIDE = { modules: [], tasks: [], pages: {} };
 GUIDE.addModule = m => GUIDE.modules.push(m);
 GUIDE.addTasks = list => GUIDE.tasks.push(...list);
 GUIDE.addPage = (id, p) => { GUIDE.pages[id] = p; };
+GUIDE.setLevels = list => { GUIDE.levels = list; };
+// Lesson ids that were renamed or retired: old links go here instead.
+const LESSON_ALIASES = { 's-where': 'f-keep-visit' };
+
+/* Build the learning path (levels.js) out of the lessons in all content files. Runs once, after everything loads. */
+function applyLevels() {
+  if (!GUIDE.levels || GUIDE.levelsApplied) return;
+  const pool = {};
+  GUIDE.modules.forEach(m => m.lessons.forEach(l => { pool[l.id] = l; }));
+  GUIDE.modules = GUIDE.levels.map((lv, i) => ({
+    id: 'level-' + (i + 1), title: lv.title, intro: lv.intro,
+    lessons: Object.entries(lv.lessons).map(([id, big]) => {
+      if (!pool[id]) { console.warn('levels.js: no lesson called', id); return null; }
+      return { ...pool[id], big };
+    }).filter(Boolean),
+  }));
+  GUIDE.levelsApplied = true;
+}
 
 /* ── Saved state (wrapped: storage can be unavailable) ── */
 const store = {
@@ -26,6 +44,48 @@ function setDone(id, v) { const d = doneSet(); if (v) d[id] = true; else delete 
 function nextLesson() {
   const list = allLessons();
   return list.find(l => !isDone(l.id)) || null;
+}
+/* Where to send her when she taps "Continue": the part she stopped on, if that lesson isn't finished. */
+function continueTarget() {
+  const pos = store.get('pos', null);
+  if (pos && findLesson(pos.id) && !isDone(pos.id)) return { lesson: findLesson(pos.id), page: pos.page || 1 };
+  const nl = nextLesson();
+  return nl ? { lesson: nl, page: 1 } : null;
+}
+
+/* Split a lesson into short, one-screen parts: a new part starts at each heading,
+   or when a part is getting long. A picture's numbered key always stays with its picture. */
+const PAGE_CACHE = {};
+function lessonPages(l) {
+  if (PAGE_CACHE[l.id]) return PAGE_CACHE[l.id];
+  const box = document.createElement('div');
+  box.innerHTML = l.html;
+  const pages = [[]];
+  let words = 0;
+  const wc = el => (el.textContent || '').trim().split(/\s+/).filter(Boolean).length;
+  [...box.childNodes].forEach(node => {
+    if (node.nodeType === 3) { if (!node.textContent.trim()) return; const p = document.createElement('p'); p.textContent = node.textContent; node = p; }
+    if (node.nodeType !== 1) return;
+    const cur = pages[pages.length - 1];
+    const isHeading = node.tagName === 'H4' || node.classList.contains('part');
+    const sticky = node.classList.contains('mock-legend') || node.classList.contains('practice-picture-note');
+    const prev = cur[cur.length - 1];
+    const prevIsHeading = prev && (prev.tagName === 'H4' || prev.classList.contains('part'));
+    const hasContent = cur.some(n => !(n.tagName === 'H4' || n.classList.contains('part')));
+    if (hasContent && !sticky && !prevIsHeading && (isHeading || words + wc(node) > 260)) { pages.push([]); words = 0; }
+    pages[pages.length - 1].push(node);
+    words += wc(node);
+  });
+  // Fold tiny parts (a sentence or two, no picture or question) into a neighbor, so parts don't feel choppy
+  const wordsIn = nodes => nodes.reduce((n, el) => n + wc(el), 0);
+  const hasMedia = nodes => nodes.some(el => el.matches('.quiz,.spot,.diagram,table,.browser-mockup,.win-desktop,.win-window,.iphone,.pattern-card,.compare,.tab-container') || el.querySelector('.quiz,.spot,.diagram,table,.browser-mockup,.win-desktop,.win-window,.iphone,.pattern-card,.compare,.tab-container'));
+  for (let k = 0; k < pages.length && pages.length > 1; k++) {
+    if (wordsIn(pages[k]) >= 40 || hasMedia(pages[k])) continue;
+    if (k < pages.length - 1 && wordsIn(pages[k]) + wordsIn(pages[k + 1]) <= 320) { pages[k + 1] = pages[k].concat(pages[k + 1]); pages.splice(k, 1); k--; }
+    else if (k > 0) { pages[k - 1] = pages[k - 1].concat(pages[k]); pages.splice(k, 1); k--; }
+  }
+  PAGE_CACHE[l.id] = pages.map(nodes => nodes.map(n => n.outerHTML).join('\n'));
+  return PAGE_CACHE[l.id];
 }
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
@@ -79,85 +139,95 @@ const app = () => document.getElementById('app');
 function viewHome() {
   const list = allLessons();
   const doneCount = list.filter(l => isDone(l.id)).length;
-  const nl = nextLesson();
-  const started = doneCount > 0;
-  const pct = Math.round(doneCount / list.length * 100);
+  const firstVisit = doneCount === 0 && !store.get('pos', null);
+  if (firstVisit) {
+    const first = list[0];
+    return `<div class="page welcome">
+      <div class="home-hello">
+        <div style="font-size:3.5rem">&#127800;</div>
+        <h1>Hi Celine!</h1>
+        <p class="lead">This is your own guide to computers and iPhones.<br>Each lesson takes about 5 minutes. There's no rush, and you can't break anything.</p>
+      </div>
+      <a class="big-start" href="#/lesson/${first.id}">Start my first lesson &#8594;</a>
+      <p style="text-align:center;margin-top:30px"><a href="#/howto">Or, if you're stuck on something right now: How do I&hellip;?</a></p>
+    </div>`;
+  }
+  const c = continueTarget();
+  const lv = c ? c.lesson.mi + 1 : GUIDE.modules.length;
   return `
   <div class="page">
     <div class="home-hello">
-      <h1>Hello, Celine!</h1>
-      <p class="lead">What would you like to do today?</p>
+      <h1>Welcome back, Celine!</h1>
     </div>
-    <div class="doors">
-      <a class="door learn" href="${nl ? '#/lesson/' + nl.id : '#/learn'}">
-        <span class="door-icon">&#128218;</span>
-        <span class="door-title">${started ? 'Continue my lessons' : 'Start my lessons'}</span>
-        <span class="door-sub">${nl ? (started ? 'Pick up where you left off: <strong>' + esc(nl.title) + '</strong>' : 'Begin at the very beginning. Go at your own pace.') : 'You’ve finished every lesson! Visit any one again any time.'}</span>
-      </a>
-      <a class="door" href="#/howto">
-        <span class="door-icon">&#128269;</span>
-        <span class="door-title">How do I&hellip;?</span>
-        <span class="door-sub">Stuck on something right now? Find quick, step-by-step help for a task.</span>
-      </a>
-    </div>
-    <div class="mod-card">
-      <strong>Your lessons:</strong> ${doneCount} of ${list.length} finished
-      <div class="progress-line"><div style="width:${pct}%"></div></div>
-    </div>
+    ${c ? `<a class="next-card" href="#/lesson/${c.lesson.id}${c.page > 1 ? '/' + c.page : ''}">
+        <span class="nc-label">${c.page > 1 ? 'Pick up where you left off' : 'Your next lesson'}</span>
+        <span class="nc-title">${esc(c.lesson.title)}</span>
+        <span class="nc-where">Level ${lv} of ${GUIDE.modules.length}: ${esc(c.lesson.module.title)} &middot; lesson ${c.lesson.li + 1} of ${c.lesson.module.lessons.length}</span>
+        <span class="nc-go">Continue &#8594;</span>
+      </a>`
+      : `<div class="next-card"><span class="nc-title">&#127881; You've finished every lesson!</span><span class="nc-where">You can visit any lesson again from the list.</span></div>`}
     <div class="home-more">
-      <a class="bar-btn" href="#/learn">&#128203; See all lessons</a>
-      <a class="bar-btn" href="#/accounts">&#128273; My accounts &amp; websites</a>
+      <a class="bar-btn" href="#/howto">&#128269; How do I&hellip;? (quick help)</a>
+      <a class="bar-btn" href="#/learn">&#128203; All my lessons</a>
       <a class="bar-btn" href="#/help">&#128222; Help &amp; who to call</a>
-      <a class="bar-btn" href="#/cheatsheet">&#128221; One-page cheat sheet</a>
+      <a class="bar-btn" href="#/accounts">&#128273; My websites</a>
     </div>
+    <p style="margin-top:28px;font-size:0.95rem"><a href="#/family">For family: setting up this guide</a></p>
   </div>`;
 }
 
 function viewLearn() {
-  const nl = nextLesson();
+  const c = continueTarget();
+  const curLevel = c ? c.lesson.mi : -1;
   const mods = GUIDE.modules.map((m, mi) => {
     const done = m.lessons.filter(l => isDone(l.id)).length;
+    const allDone = done === m.lessons.length;
     const items = m.lessons.map(l => {
-      const d = isDone(l.id), n = nl && nl.id === l.id;
+      const d = isDone(l.id), n = c && c.lesson.id === l.id;
       return `<a class="lesson-link ${d ? 'done' : ''} ${n ? 'next' : ''}" href="#/lesson/${l.id}">
         <span class="check">${d ? '&#10003;' : ''}</span><span>${esc(l.title)}</span>
         ${n ? '<span class="next-tag">Up next &#8594;</span>' : ''}</a>`;
     }).join('');
-    return `<div class="mod-card">
-      <div class="crumb">Part ${mi + 1} &middot; ${done} of ${m.lessons.length} finished</div>
-      <h2>${esc(m.title)}</h2>
+    const status = allDone ? '&#10003; Finished' : mi === curLevel ? 'You are here' : mi > curLevel ? 'Coming up' : `${done} of ${m.lessons.length} done`;
+    return `<details class="mod-card level ${mi === curLevel ? 'current' : ''}" ${mi === curLevel ? 'open' : ''}>
+      <summary><span class="lvl-num">Level ${mi + 1}</span><span class="lvl-title">${esc(m.title)}</span><span class="lvl-status">${status}</span></summary>
       <div class="mod-intro">${m.intro}</div>
       ${items}
-    </div>`;
+    </details>`;
   }).join('');
   return `<div class="page">
-    <h1>All Lessons</h1>
-    <p class="lead">Lessons with a green check are ones you've finished. You can open any lesson, in any order, as many times as you like.</p>
+    <h1>All My Lessons</h1>
+    <p class="lead">The lessons go in order, each one building on the last. Click a level's name to open or close it.</p>
     ${mods}
   </div>`;
 }
 
-function viewLesson(id) {
+function viewLesson(id, pageArg) {
   const list = allLessons();
   const idx = list.findIndex(l => l.id === id);
   if (idx < 0) return viewNotFound();
   const l = list[idx], prev = list[idx - 1], next = list[idx + 1];
-  store.set('last', id);
-  const d = isDone(id);
+  const pages = lessonPages(l);
+  const page = Math.min(Math.max(parseInt(pageArg, 10) || 1, 1), pages.length);
+  const last = page === pages.length;
+  if (!isDone(id)) store.set('pos', { id, page });
+  const dots = pages.length > 1 ? `<div class="part-dots" aria-label="Part ${page} of ${pages.length}">${pages.map((_, i) => `<span class="${i + 1 < page ? 'past' : i + 1 === page ? 'now' : ''}"></span>`).join('')}<span class="part-label">Part ${page} of ${pages.length}</span></div>` : '';
+  const back = page > 1 ? `<a class="bar-btn" href="#/lesson/${id}/${page - 1}">&#8592; Back</a>`
+    : prev ? `<a class="bar-btn" href="#/lesson/${prev.id}">&#8592; Previous lesson</a>` : `<a class="bar-btn" href="#/">&#8592; Home</a>`;
+  const fwd = !last ? `<a class="bar-btn primary go-next" href="#/lesson/${id}/${page + 1}">Next part &#8594;</a>`
+    : `<button class="bar-btn primary go-next" data-action="done-next" data-id="${id}" data-next="${next ? next.id : ''}">&#10003; Done! ${next ? 'Next lesson &#8594;' : 'Back to my lessons'}</button>`;
   return `<div class="page">
-    <div class="crumb"><a href="#/learn">All lessons</a> &middot; Part ${l.mi + 1}: ${esc(l.module.title)} &middot; Lesson ${l.li + 1} of ${l.module.lessons.length}</div>
+    <div class="crumb"><a href="#/learn">My lessons</a> &middot; Level ${l.mi + 1}: ${esc(l.module.title)} &middot; Lesson ${l.li + 1} of ${l.module.lessons.length}</div>
     <h1>${esc(l.title)}</h1>
+    ${dots}
+    ${page === 1 && l.big ? `<div class="big-idea"><span class="bi-label">&#128161; The big idea</span>${esc(l.big)}</div>` : ''}
     <div class="readbar"><button class="bar-btn" id="read-btn" data-action="read">&#128266; Read this page to me</button></div>
-    <div class="lesson-body" data-readable>${l.html}</div>
-    <div class="lesson-nav">
-      ${prev ? `<a class="bar-btn" href="#/lesson/${prev.id}">&#8592; Back</a>` : `<a class="bar-btn" href="#/learn">&#8592; All lessons</a>`}
-      <button class="bar-btn finish ${d ? 'done' : ''}" data-action="finish" data-id="${id}">${d ? '&#10003; Finished! (tap to undo)' : '&#10003; I finished this lesson'}</button>
-      ${next ? `<a class="bar-btn primary" href="#/lesson/${next.id}">Next &#8594;</a>` : `<a class="bar-btn primary" href="#/learn">All done &#127881;</a>`}
-    </div>
+    <div class="lesson-body" data-readable>${pages[page - 1]}</div>
+    <div class="lesson-nav">${back}${fwd}</div>
+    ${isDone(id) ? `<p class="done-note">&#10003; You've finished this lesson before. Visit it again any time.</p>` : ''}
   </div>`;
 }
 
-/* taskMatches(q) lives in search.js */
 function taskLink(t) { return `<a class="task-link" href="#/howto/${t.id}"><span class="t-icon">${t.icon}</span><span>${esc(t.title)}</span></a>`; }
 function renderTaskResults(q) {
   const box = document.getElementById('task-results');
@@ -258,11 +328,12 @@ function enhance() {
 function route() {
   stopReading();
   const h = location.hash.replace(/^#\/?/, '').split('?')[0];
-  const [a, b] = h.split('/');
+  const [a, b, c] = h.split('/');
   let html, title = "Celine's Digital Guide";
   if (!a) html = viewHome();
   else if (a === 'learn') { html = viewLearn(); title = 'All Lessons'; }
-  else if (a === 'lesson') { html = viewLesson(b); const l = findLesson(b); if (l) title = l.title; }
+  else if (a === 'lesson' && LESSON_ALIASES[b]) { location.replace('#/lesson/' + LESSON_ALIASES[b]); return; }
+  else if (a === 'lesson') { html = viewLesson(b, c); const l = findLesson(b); if (l) title = l.title; }
   else if (a === 'howto' && b) { html = viewTask(b); }
   else if (a === 'howto') { html = viewHowto(); title = 'How do I...?'; }
   else if (GUIDE.pages[a]) { html = viewPage(a); title = GUIDE.pages[a].title.replace(/<[^>]+>/g, ''); }
@@ -301,11 +372,9 @@ document.addEventListener('click', e => {
     if (s) { s.value = t.dataset.q; renderTaskResults(s.value); }
     return;
   }
-  if (act === 'finish') {
-    const id = t.dataset.id, now = !isDone(id);
-    setDone(id, now);
-    t.classList.toggle('done', now);
-    t.innerHTML = now ? '&#10003; Finished! (tap to undo)' : '&#10003; I finished this lesson';
+  if (act === 'done-next') {
+    setDone(t.dataset.id, true);
+    location.hash = t.dataset.next ? '#/lesson/' + t.dataset.next : '#/learn';
     return;
   }
 
@@ -357,5 +426,5 @@ window.addEventListener('scroll', () => requestAnimationFrame(updatePageProgress
 window.addEventListener('resize', updatePageProgress);
 
 window.addEventListener('hashchange', route);
-document.addEventListener('DOMContentLoaded', () => { applySize(); route(); });
+document.addEventListener('DOMContentLoaded', () => { applyLevels(); applySize(); route(); });
 if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => {};

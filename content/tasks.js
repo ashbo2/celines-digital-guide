@@ -189,6 +189,31 @@ GUIDE.addTasks([
     ],
     lessons: ["m3-aol", "m2-fileexplorer"] },
 
+  { id: "email-myself", group: "Email & the web", icon: "&#128228;", title: "Print or open a file on a different computer",
+    keywords: "send file another computer dad print elsewhere email myself transfer move copy ticket coupon groupon recipe photo document",
+    pattern: "Download it &rarr; email it to yourself &rarr; open that email on the other computer &rarr; print",
+    steps: [
+      "If it's a file (ticket, coupon, recipe, photo, document): click <strong>Download</strong> so a copy goes into your <strong>Downloads</strong> folder. (If it's just an email, skip to step 4.)",
+      "In AOL Mail, click <strong>Compose</strong> and type <strong>your own email address</strong> in the To box.",
+      "Click the paperclip &#128206;, click <strong>Downloads</strong>, double-click your file, and click <strong>Send</strong>.",
+      "On the other computer (the one with the printer), open Chrome, go to <strong>mail.aol.com</strong>, and sign in.",
+      "Open the email, click the file, then hold <strong>Ctrl</strong> and tap <strong>P</strong> to print.",
+      "When you're done, sign out of AOL on that computer (click your name in the top-right &rarr; Sign out).",
+    ],
+    tip: "Emailing something to yourself works almost anywhere: Dad's computer, a library, or a print shop.",
+    lessons: ["f-file-journey"] },
+
+  { id: "email-elsewhere", group: "Email & the web", icon: "&#128231;", title: "Open my email on a different computer",
+    keywords: "aol email another computer dad library shortcut gone missing disappeared mail.aol.com",
+    steps: [
+      "Open <strong>Chrome</strong> (or any web browser).",
+      "Click in the long box at the very top, type <strong>mail.aol.com</strong>, and press <strong>Enter</strong>.",
+      "Sign in with your AOL email address and password.",
+      "When you're done on someone else's computer, sign out (click your name in the top-right &rarr; Sign out).",
+    ],
+    tip: "Your emails live at AOL, not on your computer, so they're the same everywhere. Your desktop shortcut is just a quick door to mail.aol.com.",
+    lessons: ["f-aol-door"] },
+
   { id: "aol-phone", group: "Email & the web", icon: "&#128241;", title: "Read my AOL email on my iPhone",
     keywords: "aol email iphone phone app mail",
     steps: [
@@ -196,7 +221,7 @@ GUIDE.addTasks([
       "Get the <strong>AOL</strong> app from the App Store (made by \"Yahoo\" &mdash; AOL's parent company), or open Safari and go to <strong>mail.aol.com</strong>.",
       "Sign in with the same AOL email and password you use on the computer.",
     ],
-    lessons: ["s-where", "m4-apps-vs-web"] },
+    lessons: ["f-aol-door", "m4-apps-vs-web"] },
 
   { id: "website-address", group: "Email & the web", icon: "&#127760;", title: "Go to a website (like my bank)",
     keywords: "website address url type go to bookmark",

@@ -10,16 +10,19 @@ A training site and reference guide for using a computer and iPhone confidently.
 | `app.js` | Navigation, saved progress, text size, read-aloud, "think it through" questions, "Can you spot it?" screens |
 | `search.js` | "How do I…?" search: handles full-sentence questions, everyday words (`SEARCH_SYNONYMS`, `SEARCH_PHRASES`), and small typos |
 | `styles.css` | All styling (v1 mock-screen styles at the top, v2 layout and accessibility at the bottom) |
-| `content/start-here.js` … `content/safety.js` | Lessons, one file per part, in the order listed in `index.html` |
+| `content/levels.js` | **The learning path**: 8 levels, the order of lessons in each, and each lesson's one-sentence "big idea" |
+| `content/foundations.js` | Level 1 lessons (the basic concepts, written extra simply) |
+| `content/start-here.js` … `content/safety.js` | All other lessons (where they appear is set by `levels.js`, not by file) |
 | `content/tasks.js` | "How do I…?" quick-help cards |
 | `content/pages.js` | My Accounts, Help & Resources, and the Cheat Sheet |
 
-Addresses: `#/` home · `#/learn` all lessons · `#/lesson/<id>` · `#/howto` · `#/howto/<id>` · `#/accounts` · `#/help` · `#/cheatsheet`
+Addresses: `#/` home · `#/learn` all lessons · `#/lesson/<id>` (or `#/lesson/<id>/<part>`) · `#/family` setup for family · `#/howto` · `#/howto/<id>` · `#/accounts` · `#/help` · `#/cheatsheet`
 
 ## Editing
 
 - **Change a lesson:** find its `id` in the matching `content/*.js` file and edit the HTML inside the backticks.
-- **Add a lesson:** add `{ id: "...", title: "...", html: \`...\` }` to a module's `lessons` list. Lesson order = order in the file.
+- **Add a lesson:** add `{ id: "...", title: "...", html: \`...\` }` to any content file, then list its id (with a big idea) in `content/levels.js`. A lesson not in `levels.js` won't appear.
+- **Lesson parts:** lessons are split automatically into one-screen parts at each `<h4>` heading (or `.part` header), and when a part gets long. Very short parts are merged.
 - **Add a quick-help card:** copy an entry in `content/tasks.js`. `lessons: [...]` links to related lesson ids.
 - **Building blocks you can use in lesson HTML:** `.analogy`, `.key-concept`, `.tip-box`, `.warning-box`, `.steps`, `.pattern-card`, `.compare`, `.quiz` (gentle question), `.spot` (Can you spot it?), plus the v1 mock screens (`.browser-mockup`, `.win-window`, `.iphone`, …). Mock screens automatically get a "Practice picture" label.
 
@@ -27,6 +30,9 @@ Addresses: `#/` home · `#/learn` all lessons · `#/lesson/<id>` · `#/howto` ·
 - **Search not finding something?** Add words to that card's `keywords` in `content/tasks.js`, or add an everyday term to `SEARCH_SYNONYMS` in `search.js`.
 
 ## Design rules
+
+- Concepts first: Level 1 explains *how things work* (keep vs. visit, the AOL shortcut is a door, a file's journey) before any how-to.
+- The home screen only ever shows the next lesson; the lesson list opens only the current level.
 
 - Every Everyday Tasks lesson uses four steps: **the pattern → her real example → same pattern at a different company → her turn on a made-up company**, so she learns to handle providers she's never seen.
 - No scores and no red X's. Wrong answers get a gentle nudge and a "Show me" button.

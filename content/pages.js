@@ -133,3 +133,48 @@ GUIDE.addPage("cheatsheet", {
 </div>
 <p style="margin-top:20px;text-align:center;color:var(--deep-plum);font-weight:600">Every expert was once a beginner. You've got this!</p>
 ` });
+
+GUIDE.addPage("family", {
+  title: "For Family: Setting Up the Guide",
+  lead: "A few one-time steps that make it easy for Celine to find and use this guide on her own.",
+  html: `
+<div class="mod-card">
+<h2 style="color:var(--deep-plum);font-size:1.2rem;margin-bottom:8px">1. Put a shortcut on her computer's desktop</h2>
+<p>Put it right next to her AOL shortcut, so she sees it every day.</p>
+<ol>
+  <li>On her computer, open this guide in <strong>Chrome</strong>, on the Home page.</li>
+  <li>Click the three dots <strong>&#8942;</strong> in the top-right corner.</li>
+  <li>Choose <strong>Cast, save, and share</strong> &rarr; <strong>Create shortcut&hellip;</strong></li>
+  <li>Name it <strong>Celine's Learning Guide</strong> and click <strong>Create</strong>. (Leave "Open as window" unchecked, so it opens in a normal Chrome tab like everything else.)</li>
+  <li>Drag the new icon next to the AOL shortcut. Show her: "Double-click this, just like your email."</li>
+</ol>
+</div>
+
+<div class="mod-card">
+<h2 style="color:var(--deep-plum);font-size:1.2rem;margin-bottom:8px">2. Add it to her iPhone's Home Screen (optional, for later)</h2>
+<ol>
+  <li>Open the guide in <strong>Safari</strong> on her iPhone.</li>
+  <li>Tap the <strong>Share</strong> button (a square with an arrow pointing up). You may need to tap the <strong>&middot;&middot;&middot;</strong> button first.</li>
+  <li>Scroll down and tap <strong>Add to Home Screen</strong>, then <strong>Add</strong>.</li>
+</ol>
+</div>
+
+<div class="mod-card">
+<h2 style="color:var(--deep-plum);font-size:1.2rem;margin-bottom:8px">3. The first session together (recommended)</h2>
+<ul>
+  <li>Sit with her for the first lesson or two: <strong>Welcome</strong> and <strong>Your Computer and Your iPhone Are Both Computers</strong>. Let her do the clicking.</li>
+  <li>Show her the big purple <strong>Next part</strong> button, and that the guide remembers where she stopped.</li>
+  <li>Suggest one short lesson a day, rather than many at once.</li>
+  <li>Her progress is saved in her browser, so it's separate in Chrome, Edge, and on her iPhone. Use the same browser each time (Chrome).</li>
+</ul>
+</div>
+
+<div class="mod-card">
+<h2 style="color:var(--deep-plum);font-size:1.2rem;margin-bottom:8px">4. Helpful practice for Level 1</h2>
+<ul>
+  <li><strong>AOL on another computer:</strong> after "Your AOL Shortcut Is a Door," have her sign in to mail.aol.com on Dad's computer and see the same emails.</li>
+  <li><strong>A file's journey:</strong> have her download a recipe or coupon, email it to herself, open it on the computer with the printer, and print it.</li>
+  <li><strong>Favorites:</strong> make sure Ari, Anijke, and Asher are in her iPhone's Favorites. The Help page tells her to look there.</li>
+</ul>
+</div>
+` });

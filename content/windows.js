@@ -201,8 +201,8 @@ GUIDE.addModule({
 <h4>What About Those Extra Folders? (OneDrive &amp; Shared Folders)</h4>
 <p>When you open File Explorer, you might notice some folders in the left sidebar that don't seem familiar — they might have someone else's name on them (like <strong>"Robert"</strong> or <strong>"rbear"</strong>) or say something like <strong>"OneDrive"</strong> with a cloud icon next to them.</p>
 <p>Here's what's happening: your computer is connected to a <strong>Microsoft 365 Family plan</strong>, which is a shared subscription. As part of that setup, some of Dad's cloud storage folders may show up alongside your own. Think of it like a shared filing cabinet where you can see the labels on his drawers, even though you have your own drawers.</p>
-<div class="warning-box">
-<div class="box-label">What to do when you see unfamiliar folder names</div>
+<div class="tip-box">
+<div class="box-label">If you see folder names you don't recognize</div>
 <p><strong>Ignore any folders with Dad's name</strong> (like "Robert," "rbear," or anything you don't recognize). Those are his files stored in the cloud — they're not yours, and you don't need them.</p>
 <p style="margin-top: 8px;"><strong>Stick to your own familiar locations:</strong> When you need to find your files, click <strong>Desktop</strong>, <strong>Documents</strong>, <strong>Downloads</strong>, or <strong>Pictures</strong> in the left sidebar. These are YOUR folders. If you ever get confused about which folder is yours, look for the ones that don't have another person's name on them.</p>
 </div>
