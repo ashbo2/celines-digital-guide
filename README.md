@@ -8,6 +8,7 @@ A training site and reference guide for using a computer and iPhone confidently.
 |---|---|
 | `index.html` | Page shell: top bar (Home, text size) and the list of content files to load |
 | `app.js` | Navigation, saved progress, text size, read-aloud, "think it through" questions, "Can you spot it?" screens |
+| `asher.js` | Asher, the hand-drawn helper (drawn as SVG in code from Asher's sketches). `asherSVG(pose)` and `asherSays(pose, text)`; poses: wave, present, point, think, cheer, phone, stand |
 | `search.js` | "How do I…?" search: handles full-sentence questions, everyday words (`SEARCH_SYNONYMS`, `SEARCH_PHRASES`), and small typos |
 | `styles.css` | All styling (v1 mock-screen styles at the top, v2 layout and accessibility at the bottom) |
 | `content/levels.js` | **The learning path**: 8 levels, the order of lessons in each, and each lesson's one-sentence "big idea" |
@@ -28,6 +29,11 @@ Addresses: `#/` home · `#/learn` all lessons · `#/lesson/<id>` (or `#/lesson/<
 
 - **After any edit, bump the `?v=` number** on every file in `index.html` (e.g. `?v=3` → `?v=4`). Otherwise browsers may keep using an old saved copy.
 - **Search not finding something?** Add words to that card's `keywords` in `content/tasks.js`, or add an everyday term to `SEARCH_SYNONYMS` in `search.js`.
+
+## Look and feel
+
+- **Garden theme:** deep sage green `#2F5D50`, cream `#FBF8F1`, apricot accent `#E8A87C`. Headings in Fraunces, body text in Atkinson Hyperlegible (designed for low-vision readers). Theme block is at the bottom of `styles.css`.
+- **Asher** appears once per screen at most: waving on Home, presenting each lesson's big idea, cheering on a lesson's last part, thinking on How do I and wrong answers, on the phone on the Help page.
 
 ## Design rules
 

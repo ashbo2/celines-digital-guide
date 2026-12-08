@@ -115,7 +115,7 @@ GUIDE.addModule({
     { id: "m6-troubleshoot", title: "Celine's Troubleshooting Toolkit",
       html: `<p>Things don't always work perfectly. This is completely normal — it happens to everyone, even tech experts! The good news is that a small number of simple fixes solve the vast majority of problems. Here is your go-to checklist:</p>
 <div style="background: white; border-radius: 16px; padding: 30px; box-shadow: var(--card-shadow); border: 2px solid var(--forest-green);">
-<div style="text-align: center; margin-bottom: 20px; font-weight: 700; color: var(--deep-plum); font-family: 'Merriweather', serif;">When Something Isn't Working — Try These In Order</div>
+<div style="text-align: center; margin-bottom: 20px; font-weight: 700; color: var(--deep-plum); font-family: 'Fraunces', serif;">When Something Isn't Working — Try These In Order</div>
 <div class="steps">
 <div class="step">
 <div class="step-num" style="background: var(--forest-green);">1</div>
