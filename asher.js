@@ -19,26 +19,34 @@ function asherSVG(pose = 'stand', size = 140) {
   // Open loop hand (a circle that doesn't quite close, like the sketch)
   const hand = (x, y, r = 4.6) => `<path d="M${f(x + r * 0.9)} ${f(y - r * 0.4)} A${r} ${r} 0 1 0 ${f(x + r * 0.5)} ${f(y + r * 0.85)}" class="fill"/>`;
 
-  // Scribble curls: a looping line travelling along an arc (a trochoid), drawn in a couple of passes
-  const curls = (cx, cy, R, a0, a1, loopR, loops, passes = 2) => {
+  // Messy scribble curls: one continuous pen line looping around an oval, with every loop a
+  // different size, stretch, tilt and distance from the head, like the hand-drawn sketches.
+  const curls = (cx, cy, rx, ry, a0, a1, n, passes = 2) => {
     let d = '';
     for (let p = 0; p < passes; p++) {
-      const steps = loops * 14, rr = R + p * 3.2 - 1.5, phase = rnd() * 6.28;
-      for (let i = 0; i <= steps; i++) {
-        const t = i / steps, ang = (a0 + (a1 - a0) * t) * Math.PI / 180;
-        const th = phase + t * loops * Math.PI * 2;
-        const lr = loopR * (0.8 + 0.35 * Math.sin(t * 9 + p));
-        const x = cx + rr * Math.cos(ang) + lr * Math.cos(th);
-        const y = cy + rr * Math.sin(ang) + lr * Math.sin(th) * 0.95;
-        d += (i ? 'L' : 'M') + f(x) + ' ' + f(y);
+      let first = true;
+      const count = p ? Math.round(n * 0.55) : n;   // second pass is lighter
+      for (let i = 0; i < count; i++) {
+        const ang = (a0 + (a1 - a0) * (i + rnd() * 0.8) / count) * Math.PI / 180;
+        const out = (p ? 1 : 5) + rnd() * 6;                      // how far the loop sits from the head
+        const c0 = cx + (rx + out) * Math.cos(ang), c1 = cy + (ry + out) * Math.sin(ang);
+        const r = 3.5 + rnd() * 5.5, e = 0.6 + rnd() * 0.7, tilt = rnd() * Math.PI;
+        const start = rnd() * Math.PI * 2, turns = 1.05 + rnd() * 0.6, steps = 16;
+        for (let k = 0; k <= steps; k++) {
+          const t = start + (k / steps) * turns * Math.PI * 2;
+          const rr = r * (0.85 + rnd() * 0.3);
+          const lx = rr * Math.cos(t), ly = rr * e * Math.sin(t);
+          const x = c0 + lx * Math.cos(tilt) - ly * Math.sin(tilt), y = c1 + lx * Math.sin(tilt) + ly * Math.cos(tilt);
+          d += (first ? 'M' : 'L') + f(x) + ' ' + f(y); first = false;
+        }
       }
     }
-    return `<path d="${d}" stroke-width="1.6"/>`;
+    return `<path d="${d}" stroke-width="1.5"/>`;
   };
 
   // ── Body layout (viewBox 0 0 160 180) ──
   const cx = 80, hy = 52;                       // head center
-  const shL = [70, 96], shR = [91, 96];          // shoulders
+  const shL = [67, 100], shR = [94, 100];          // shoulders
   const ARMS = {
     stand:   [[50, 112], [112, 114]],
     wave:    [[50, 112], [122, 66]],
@@ -54,7 +62,7 @@ function asherSVG(pose = 'stand', size = 140) {
   // body first (so the head and nose sit on top), nudged down a little to leave a neck
   s += '<g transform="translate(0 5)">';
   // shirt (narrow at the neck, wide at the bottom) + 3 buttons
-  s += `<path d="M${cx - 6} ${hy + 30} L${cx - 17} ${hy + 78} Q${cx + 3} ${hy + 82} ${cx + 21} ${hy + 77} L${cx + 9} ${hy + 31}" class="fill" stroke-width="2.3"/>`;
+  s += `<path d="M${cx - 6} ${hy + 30} C${cx - 14} ${hy + 40} ${cx - 23} ${hy + 58} ${cx - 22} ${hy + 72} C${cx - 21} ${hy + 81} ${cx + 23} ${hy + 81} ${cx + 24} ${hy + 72} C${cx + 25} ${hy + 58} ${cx + 16} ${hy + 40} ${cx + 8} ${hy + 30}" class="fill" stroke-width="2.3"/>`;
   [44, 55, 66].forEach(dy => { s += `<circle cx="${cx + 1}" cy="${hy + dy}" r="1.4" fill="${INK}" stroke="none"/>`; });
   // arms + loop hands
   s += line(shL[0], shL[1], hl[0], hl[1]) + hand(hl[0] - 4, hl[1] + 1);
@@ -66,17 +74,19 @@ function asherSVG(pose = 'stand', size = 140) {
   s += `<path d="M${cx + 10} ${hy + 99} C${cx + 32} ${hy + 90} ${cx + 66} ${hy + 94} ${cx + 66} ${hy + 107} C${cx + 66} ${hy + 119} ${cx + 24} ${hy + 117} ${cx + 9} ${hy + 106} Z" class="fill" stroke-width="2.3"/>`;
 
   s += '</g>';
-  // hair behind head
-  s += curls(cx, hy, 33, 148, 392, 9, 17, 2);
-  s += curls(cx - 30, hy + 20, 6, 0, 360, 6, 3, 1);   // left ear-curl clump
-  s += curls(cx + 31, hy + 21, 6, 0, 360, 6, 3, 1);   // right ear-curl clump
-  // face
-  s += `<ellipse cx="${cx}" cy="${hy + 2}" rx="26" ry="25" class="fill" stroke-width="2.3"/>`;
+  // hair behind head (wraps down the sides, around where the ears are)
+  s += curls(cx, hy + 2, 30, 24, 122, 418, 26, 2);
+  // face: a wide oval
+  s += `<ellipse cx="${cx}" cy="${hy + 2}" rx="30" ry="24" class="fill" stroke-width="2.3"/>`;
+  // little round ears peeking out low on each side, with a few curls over and around them
+  s += curls(cx, hy + 2, 33, 27, 105, 125, 2, 1) + curls(cx, hy + 2, 33, 27, 55, 75, 2, 1);   // curls below the ears
+  s += `<circle cx="${cx - 31}" cy="${hy + 13}" r="3.6" class="fill" stroke-width="1.9"/>`;           // small round ears,
+  s += `<circle cx="${cx + 31}" cy="${hy + 14}" r="3.6" class="fill" stroke-width="1.9"/>`;           // tucked in the curls
   // a few curls spilling onto the forehead
-  s += curls(cx + 8, hy - 20, 7, 190, 350, 5, 3, 1);
+  s += curls(cx + 4, hy - 4, 16, 18, 215, 330, 4, 1);
   // eyes + little brow ticks
-  s += `<circle cx="${cx - 11}" cy="${hy - 4}" r="2.1" fill="${INK}" stroke="none"/><circle cx="${cx + 14}" cy="${hy - 1}" r="2.1" fill="${INK}" stroke="none"/>`;
-  s += line(cx - 14, hy - 10, cx - 8, hy - 11, 1.8) + line(cx + 11, hy - 8, cx + 17, hy - 7, 1.8);
+  s += `<circle cx="${cx - 13}" cy="${hy - 3}" r="2.1" fill="${INK}" stroke="none"/><circle cx="${cx + 16}" cy="${hy - 1}" r="2.1" fill="${INK}" stroke="none"/>`;
+  s += line(cx - 16, hy - 9, cx - 10, hy - 10, 1.8) + line(cx + 13, hy - 7, cx + 19, hy - 6, 1.8);
   // sideways smile (to the left of the nose) with a tiny tick at the end
   s += `<path d="M${cx - 19} ${hy + 9} Q${cx - 12} ${hy + 16} ${cx - 5} ${hy + 9}" stroke-width="2"/>` + line(cx - 20, hy + 7, cx - 18, hy + 10, 1.6);
   // the long nose, hanging down past the chin
