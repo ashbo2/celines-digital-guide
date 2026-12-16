@@ -214,7 +214,8 @@ function viewLesson(id, pageArg) {
   const fwd = !last ? `<a class="bar-btn primary go-next" href="#/lesson/${id}/${page + 1}">Next part &#8594;</a>`
     : `<button class="bar-btn primary go-next" data-action="done-next" data-id="${id}" data-next="${next ? next.id : ''}">&#10003; Done! ${next ? 'Next lesson &#8594;' : 'Back to my lessons'}</button>`;
   return `<div class="page">
-    <div class="crumb"><a href="#/learn">My lessons</a> &middot; Level ${l.mi + 1}: ${esc(l.module.title)} &middot; Lesson ${l.li + 1} of ${l.module.lessons.length}</div>
+    <a class="back-to-list" href="#/learn"><span class="btl-arrow" aria-hidden="true">&#8592;</span> See all my lessons</a>
+    <div class="crumb">Level ${l.mi + 1}: ${esc(l.module.title)} &middot; Lesson ${l.li + 1} of ${l.module.lessons.length}</div>
     <h1>${esc(l.title)}</h1>
     ${dots}
     ${page === 1 && l.big ? asherSays(['present', 'pointup', 'hips', 'point'][idx % 4], esc(l.big), { label: 'The big idea', size: 150, cls: 'idea' }) : ''}
@@ -222,6 +223,7 @@ function viewLesson(id, pageArg) {
     <div class="lesson-body" data-readable>${pages[page - 1]}</div>
     ${last && page > 1 ? asherSays(['cheer', 'clap', 'jump'][idx % 3], next ? `That's the last part, Mom! Tap <strong>Done</strong> when you're ready.` : `You reached the very last lesson. Wonderful!`, { size: 120, cls: 'cheer' }) : ''}
     <div class="lesson-nav">${back}${fwd}</div>
+    <p class="bottom-back"><a class="back-to-list" href="#/learn"><span class="btl-arrow" aria-hidden="true">&#8592;</span> See all my lessons</a></p>
     ${isDone(id) ? `<p class="done-note">&#10003; You've finished this lesson before. Visit it again any time.</p>` : ''}
   </div>`;
 }
