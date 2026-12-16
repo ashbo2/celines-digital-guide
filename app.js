@@ -216,10 +216,10 @@ function viewLesson(id, pageArg) {
     <div class="crumb"><a href="#/learn">My lessons</a> &middot; Level ${l.mi + 1}: ${esc(l.module.title)} &middot; Lesson ${l.li + 1} of ${l.module.lessons.length}</div>
     <h1>${esc(l.title)}</h1>
     ${dots}
-    ${page === 1 && l.big ? asherSays('present', esc(l.big), { label: 'The big idea', size: 150, cls: 'idea' }) : ''}
+    ${page === 1 && l.big ? asherSays(['present', 'pointup', 'hips', 'point'][idx % 4], esc(l.big), { label: 'The big idea', size: 150, cls: 'idea' }) : ''}
     <div class="readbar"><button class="bar-btn" id="read-btn" data-action="read">&#128266; Read this page to me</button></div>
     <div class="lesson-body" data-readable>${pages[page - 1]}</div>
-    ${last && page > 1 ? asherSays('cheer', next ? `That's the last part, Mom! Tap <strong>Done</strong> when you're ready.` : `You reached the very last lesson. Wonderful!`, { size: 120, cls: 'cheer' }) : ''}
+    ${last && page > 1 ? asherSays(['cheer', 'clap', 'jump'][idx % 3], next ? `That's the last part, Mom! Tap <strong>Done</strong> when you're ready.` : `You reached the very last lesson. Wonderful!`, { size: 120, cls: 'cheer' }) : ''}
     <div class="lesson-nav">${back}${fwd}</div>
     ${isDone(id) ? `<p class="done-note">&#10003; You've finished this lesson before. Visit it again any time.</p>` : ''}
   </div>`;
@@ -294,6 +294,10 @@ function viewNotFound() {
 
 /* ── After a page is drawn: small enhancements ── */
 function enhance() {
+  // Asher notes written inside lessons: <div class="asher-note" data-pose="text">…</div>
+  document.querySelectorAll('[data-readable] .asher-note').forEach(n => {
+    n.outerHTML = asherSays(n.dataset.pose || 'present', n.innerHTML, { size: 120, cls: 'note' });
+  });
   // Label pretend screens so they aren't mistaken for the real thing
   document.querySelectorAll('[data-readable] .browser-mockup, [data-readable] .win-window, [data-readable] .win-desktop, [data-readable] .iphone').forEach(el => {
     if (el.parentElement.closest('.browser-mockup,.win-window,.win-desktop,.iphone')) return;

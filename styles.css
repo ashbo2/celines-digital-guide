@@ -1240,3 +1240,63 @@ details.level.current .lvl-num { background: var(--deep-plum); }
   .asher-scene.mini .asher-fig svg { width: 64px; }
   .asher-bubble { font-size: 1rem; padding: 12px 14px; margin-bottom: 30px; }
 }
+
+
+/* ── Asher: notes inside lessons, and a little one-time movement ── */
+.asher-scene.note { margin: 18px 0 22px; }
+.asher-scene.note .asher-bubble { font-size: 1.05rem; margin-bottom: 36px; }
+@media (prefers-reduced-motion: no-preference) {
+  .asher-fig svg { animation: asher-pop 0.55s ease-out both; }
+  .asher-svg.pose-wave .asher-arm-r { transform-box: view-box; animation: asher-wave 0.6s ease-in-out 0.35s 3 alternate; }
+  .asher-svg.pose-cheer, .asher-svg.pose-jump, .asher-svg.pose-clap { animation: asher-hop 0.5s ease-out 0.2s 2; }
+  .asher-svg.pose-think { animation: asher-tilt 1.6s ease-in-out 0.3s 1; }
+}
+@keyframes asher-pop { from { opacity: 0; transform: translateY(10px) scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes asher-wave { from { transform: rotate(0deg); } to { transform: rotate(-14deg); } }
+@keyframes asher-hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } }
+@keyframes asher-tilt { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-4deg); } }
+
+/* ── Pretend iPhone screens for "Can you spot it?" ── */
+.phone-frame {
+  width: 300px; max-width: 100%; margin: 6px auto; border: 10px solid #1E1E1E; border-radius: 38px;
+  background: linear-gradient(#DCEBF5, #F3E3D3); padding: 12px 14px 16px; font-family: -apple-system, 'Atkinson Hyperlegible', sans-serif;
+}
+.phone-frame.dark { background: #2B2B2E; color: #fff; }
+.phone-frame button { font: inherit; color: inherit; cursor: pointer; }
+.pf-status { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 0.9rem; }
+.pf-pill { background: #34C759 !important; color: #fff !important; border-radius: 14px !important; padding: 2px 12px !important; font-weight: 700; border: 2px solid transparent; }
+.pf-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 4px; margin-bottom: 60px; }
+.pf-app { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.8rem; padding: 2px !important; }
+.pf-app span { width: 50px; height: 50px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+.pf-dock { display: flex; justify-content: space-around; background: rgba(255,255,255,0.45); border-radius: 26px; padding: 8px; }
+.pf-caller { text-align: center; margin: 30px 0 40px; }
+.pf-name { display: block; font-size: 1.6rem; font-weight: 600; }
+.pf-time { color: #bbb; }
+.pf-callgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 8px; justify-items: center; }
+.pf-callbtn { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 0.8rem; padding: 2px !important; }
+.pf-callbtn span { width: 62px; height: 62px; border-radius: 50%; background: rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+.pf-callbtn.pf-end span { background: #FF3B30; }
+.pf-convo-head { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 8px; }
+.pf-back { font-size: 2rem !important; line-height: 1; color: #1F7BEA !important; padding: 0 8px !important; }
+.pf-avatar { width: 34px; height: 34px; border-radius: 50%; background: #8E8E93; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+.pf-ft { margin-left: auto; font-size: 1.4rem !important; }
+.pf-bubbles { display: flex; flex-direction: column; gap: 8px; padding: 18px 0 70px; }
+.pf-in, .pf-out { max-width: 75%; padding: 8px 14px; border-radius: 18px; font-size: 0.95rem; }
+.pf-in { background: #E5E5EA; align-self: flex-start; }
+.pf-out { background: #1F7BEA; color: #fff; align-self: flex-end; }
+.pf-compose { display: flex; align-items: center; gap: 6px; }
+.pf-plus { width: 36px; height: 36px; border-radius: 50%; background: #E5E5EA !important; font-size: 1.4rem !important; padding: 0 !important; }
+.pf-field { flex: 1; background: #fff; border: 1px solid #C7C7CC; border-radius: 18px; padding: 6px 12px; font-size: 0.95rem; }
+.pf-send { width: 36px; height: 36px; border-radius: 50%; background: #1F7BEA !important; color: #fff !important; font-size: 1.2rem !important; font-weight: 800; padding: 0 !important; }
+.phone-frame .spot-target, .phone-frame .spot-decoy { border: 2px solid transparent; border-radius: 12px; background: transparent; }
+.phone-frame .spot-found { border-color: #1E7E46 !important; box-shadow: 0 0 0 5px rgba(30,126,70,0.35); }
+.phone-frame { box-sizing: border-box; width: 340px; overflow: hidden; }
+.pf-grid { gap: 12px 0; }
+.pf-app { min-width: 0; font-size: 0.72rem; }
+.pf-app span { width: 46px; height: 46px; font-size: 1.45rem; }
+.pf-callgrid { gap: 14px 0; }
+.pf-callbtn { min-width: 0; font-size: 0.75rem; }
+.pf-callbtn span { width: 56px; height: 56px; }
+.pf-grid { grid-template-columns: repeat(3, 1fr); }
+.pf-app, .pf-callbtn { font-size: 13px !important; white-space: nowrap; }
+.pf-status, .pf-in, .pf-out, .pf-field { font-size: 15px !important; }

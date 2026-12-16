@@ -293,7 +293,7 @@ GUIDE.addModule({
 </div>
 <p>The <strong>red circles with numbers</strong> on your app icons (like a red "3" on the Mail icon) are called <strong>badges</strong>. They tell you how many unread items you have in that app. They go away once you open the app and view the items.</p>` },
 
-    { id: "m4-phone", title: "Phone Calls: Favorites, Contacts, and Voicemail",
+    { id: "m4-phone", title: "Favorites, Contacts, and Voicemail",
       html: `<p>You already make calls on your iPhone. This lesson covers three things that make calling easier &mdash; and safer.</p>
 
 <h4>Favorites: your speed-dial list</h4>

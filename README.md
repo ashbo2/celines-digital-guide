@@ -8,10 +8,11 @@ A training site and reference guide for using a computer and iPhone confidently.
 |---|---|
 | `index.html` | Page shell: top bar (Home, text size) and the list of content files to load |
 | `app.js` | Navigation, saved progress, text size, read-aloud, "think it through" questions, "Can you spot it?" screens |
-| `asher.js` | Asher, the helper: Asher's own drawing traced into vector lines. Poses only move the arms and hands. `asherSVG(pose)` and `asherSays(pose, text)`; poses: wave, present, point, think, cheer, phone, stand |
+| `asher.js` | Asher, the helper: Asher's own drawing traced into vector lines. Poses only move the arms and hands. `asherSVG(pose)` and `asherSays(pose, text)`; poses: stand, wave, present, point, pointup, think, shrug, hips, clap, cheer, jump, phone, text, selfie. A short one-time movement plays when he appears (off for reduced-motion users). In lesson HTML, `<div class="asher-note" data-pose="text">…</div>` draws him with a speech bubble |
 | `search.js` | "How do I…?" search: handles full-sentence questions, everyday words (`SEARCH_SYNONYMS`, `SEARCH_PHRASES`), and small typos |
 | `styles.css` | All styling (v1 mock-screen styles at the top, v2 layout and accessibility at the bottom) |
 | `content/levels.js` | **The learning path**: 8 levels, the order of lessons in each, and each lesson's one-sentence "big idea" |
+| `content/iphone-talk.js` | iPhone calls, texting, FaceTime, and switching between apps (with pretend-phone `.phone-frame` practice screens) |
 | `content/foundations.js` | Level 1 lessons (the basic concepts, written extra simply) |
 | `content/start-here.js` … `content/safety.js` | All other lessons (where they appear is set by `levels.js`, not by file) |
 | `content/tasks.js` | "How do I…?" quick-help cards |

@@ -317,6 +317,59 @@ GUIDE.addTasks([
     lessons: ["m6-help"] },
 
   /* ── Your iPhone ── */
+  { id: "back-to-call", group: "Your iPhone", icon: "&#128222;", title: "Get back to my phone call (the call screen disappeared)",
+    keywords: "call screen gone disappeared lost left call went home screen back to call hang up can't find end button multitask switch apps facetime",
+    steps: [
+      "Don't worry &mdash; the call is still going. Leaving the Phone app doesn't hang up.",
+      "Look at the <strong>very top</strong> of the screen for something <strong>green</strong>: a green bubble around the clock (top-left), or a green phone in the black pill at the top-middle.",
+      "<strong>Tap the green marker.</strong> The call screen comes back, with Speaker, Mute, and the red End button.",
+      "Or: slide your finger slowly up from the bottom edge and pause (or press the round Home button twice). Tap the <strong>Phone</strong> card.",
+    ],
+    tip: "For FaceTime, the video shrinks into a small floating picture. Tap it to make it big again.",
+    lessons: ["m4-apps-multitask"] },
+
+  { id: "answer-call", group: "Your iPhone", icon: "&#128242;", title: "Answer, decline, or hang up a call",
+    keywords: "answer pick up incoming call slide accept decline reject hang up end call ringing",
+    steps: [
+      "<strong>To answer:</strong> tap the green <strong>Accept</strong> button. If the phone is locked, slide the green button to the right.",
+      "If the call shows as a small box at the top while you're using an app, tap the green phone in that box.",
+      "<strong>To decline:</strong> tap the red <strong>Decline</strong> button, or let it ring so they can leave a voicemail.",
+      "<strong>To silence the ringing:</strong> press a volume button on the side once.",
+      "<strong>To hang up:</strong> tap the round red <strong>End</strong> button.",
+    ],
+    lessons: ["m4-calls"] },
+
+  { id: "speaker", group: "Your iPhone", icon: "&#128266;", title: "Put a call on speaker, mute, or press numbers",
+    keywords: "speaker speakerphone loud mute microphone keypad press 1 menu during call volume",
+    steps: [
+      "During a call, move the phone away from your ear so the screen lights up.",
+      "<strong>Speaker</strong> puts the call on loudspeaker. Tap again to turn it off.",
+      "<strong>Mute</strong> turns off your microphone. Tap again to unmute.",
+      "<strong>Keypad</strong> shows number buttons for \"press 1\" menus. Tap <strong>Hide</strong> to go back.",
+      "Use the volume buttons on the side to make it louder or softer.",
+    ],
+    lessons: ["m4-calls"] },
+
+  { id: "send-text", group: "Your iPhone", icon: "&#128172;", title: "Send a text message",
+    keywords: "text message send sms imessage messages new text reply write",
+    steps: [
+      "Open the <strong>Messages</strong> app (white speech bubble on green).",
+      "<strong>To reply:</strong> tap the person's conversation. <strong>To start a new one:</strong> tap the square-with-a-pencil button (top-right) and type their name in the To: line.",
+      "Tap the box at the bottom and type (or tap the microphone and speak).",
+      "Tap the round <strong>arrow pointing up</strong> to send.",
+    ],
+    lessons: ["m4-texting"] },
+
+  { id: "text-photo", group: "Your iPhone", icon: "&#128444;&#65039;", title: "Send a photo in a text",
+    keywords: "send photo picture text message attach image share photo messages",
+    steps: [
+      "Open the conversation in <strong>Messages</strong>.",
+      "Tap the <strong>+</strong> button in the bottom-left corner, next to the typing box.",
+      "Tap <strong>Photos</strong>, then tap the picture you want.",
+      "Tap the <strong>arrow pointing up</strong> to send.",
+    ],
+    lessons: ["m4-texting"] },
+
   { id: "call-family", group: "Your iPhone", icon: "&#11088;", title: "Call family quickly (Favorites)",
     keywords: "favorites call ari anijke asher phone contacts speed dial",
     steps: [
@@ -329,13 +382,13 @@ GUIDE.addTasks([
   { id: "facetime", group: "Your iPhone", icon: "&#128249;", title: "Make a FaceTime video call",
     keywords: "facetime video call see face family son daughter grandkids",
     steps: [
-      "Open the green <strong>FaceTime</strong> app (a white video camera).",
-      "Tap <strong>New FaceTime</strong>, type the person's name, and tap the green <strong>FaceTime</strong> button.",
-      "Or, from the Phone app: open the person's contact and tap the <strong>video</strong> button.",
+      "<strong>Easiest:</strong> open your text conversation with the person in <strong>Messages</strong> and tap the <strong>video camera</strong> in the top-right corner.",
+      "<strong>Or:</strong> open the green <strong>FaceTime</strong> app, tap the green <strong>New Call</strong> button at the bottom, type their name, tap it, then tap the green <strong>FaceTime</strong> button.",
+      "Tap the screen once if the buttons disappear during the call.",
       "To hang up, tap the red button. The microphone button mutes you; the camera button turns your video off.",
     ],
     tip: "Hold the phone at arm's length, in a well-lit room, so they can see your face.",
-    lessons: ["m5-videocalls"] },
+    lessons: ["m4-facetime"] },
 
   { id: "voicemail", group: "Your iPhone", icon: "&#128236;", title: "Listen to voicemail or block a number",
     keywords: "voicemail message block number spam caller unknown",
