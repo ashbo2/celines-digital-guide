@@ -94,6 +94,7 @@ const SIZES = [18, 20, 22, 25, 28, 32];
 function applySize() {
   const i = store.get('size', 1);
   document.documentElement.style.fontSize = SIZES[i] + 'px';
+  document.documentElement.classList.toggle('big-text', i >= 3);   // phones: stack Asher under his bubble
 }
 function changeSize(delta) {
   let i = store.get('size', 1) + delta;

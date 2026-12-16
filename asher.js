@@ -62,7 +62,7 @@ function asherSVG(pose = 'stand', size = 140) {
   if (pose === 'point' || pose === 'present') { const [el, wr] = p.R; const a = Math.atan2(wr[1] - el[1], wr[0] - el[0]); s += tick(wr[0] + 26 * Math.cos(a), wr[1] + 26 * Math.sin(a), wr[0] + 52 * Math.cos(a), wr[1] + 52 * Math.sin(a)); }
   if (pose === 'jump') s = `<g transform="translate(0 -40)">${s}</g>`;
   const vb = [-10, -70, 750, 790];
-  return `<svg class="asher-svg pose-${pose}" viewBox="${vb.join(' ')}" width="${size}" height="${Math.round(size * vb[3] / vb[2])}" role="img" aria-label="Asher, your helper">${s}</svg>`;
+  return `<svg class="asher-svg pose-${pose}" viewBox="${vb.join(' ')}" width="${size}" height="${Math.round(size * vb[3] / vb[2])}" style="width:${(size / 20).toFixed(2)}rem;height:auto" role="img" aria-label="Asher, your helper">${s}</svg>`;
 }
 
 /* Asher with a speech bubble. */

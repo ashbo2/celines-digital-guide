@@ -1235,10 +1235,17 @@ details.level.current .lvl-num { background: var(--deep-plum); }
 .asher-scene.mini .asher-bubble { font-size: 1rem; padding: 10px 14px; margin-bottom: 20px; border-width: 2px; }
 .quiz-feedback.nudge-line { background: transparent !important; padding: 0; }
 @media (max-width: 760px) {
-  .asher-fig svg { width: 100px; height: auto; }
-  .asher-scene.big .asher-fig svg { width: 150px; }
-  .asher-scene.mini .asher-fig svg { width: 64px; }
+  /* rem so Asher grows and shrinks with the A- / A+ text size (20px = default size) */
+  .asher-fig svg { width: 5rem !important; max-width: 38vw; height: auto; }
+  .asher-scene.big .asher-fig svg { width: 7.5rem !important; }
+  .asher-scene.mini .asher-fig svg { width: 3.2rem !important; }
   .asher-bubble { font-size: 1rem; padding: 12px 14px; margin-bottom: 30px; }
+  /* big text on a phone: bubble on top, Asher underneath, so the words get the full width */
+  html.big-text .asher-scene, html.big-text .asher-scene.right { flex-direction: column-reverse; align-items: flex-start; gap: 0; }
+  html.big-text .asher-scene .asher-bubble { margin-bottom: 14px; border-radius: 22px 22px 22px 6px; max-width: 100%; }
+  html.big-text .asher-bubble::before { left: 28px; bottom: -16px; transform: rotate(-45deg); }
+  html.big-text .asher-scene.idea .asher-bubble::before { background: #FCEFE3; }
+  html.big-text .asher-fig { margin-left: 0; }
 }
 
 
