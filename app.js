@@ -341,8 +341,21 @@ function enhance() {
 }
 
 /* ── Router ── */
+function markNav() {
+  const a = location.hash.replace(/^#\/?/, '').split('/')[0];
+  const sec = !a ? 'home' : (a === 'lesson' ? 'learn' : a === 'howto' ? 'howto' : a);
+  document.querySelectorAll('.topnav [data-nav]').forEach(el => {
+    const on = el.dataset.nav === sec;
+    el.classList.toggle('active', on);
+    if (on) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
+  });
+  const logo = document.getElementById('brand-asher');
+  if (logo && !logo.firstChild) logo.innerHTML = asherSVG('stand', 44);
+}
+
 function route() {
   stopReading();
+  markNav();
   const h = location.hash.replace(/^#\/?/, '').split('?')[0];
   const [a, b, c] = h.split('/');
   let html, title = "Celine's Digital Guide";

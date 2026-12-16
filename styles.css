@@ -1348,3 +1348,23 @@ details.level { scroll-margin-top: 96px; }
   .learn-layout { grid-template-columns: 1fr; gap: 14px; }
   .level-side { position: static; max-height: none; }
 }
+
+/* ── Top bar: main navigation + Asher logo ── */
+.topnav { display: flex; gap: 8px; flex-wrap: wrap; }
+.topnav .bar-btn.active { background: var(--deep-plum); color: #fff; border-color: var(--deep-plum); }
+.topbar-inner { max-width: 1180px; }
+.topbar-brand { display: flex; align-items: center; gap: 8px; margin-right: auto; margin-left: 6px; text-decoration: none; }
+.topbar-brand .topbar-title { margin-right: 0; }
+.brand-asher { display: inline-flex; width: 2.2rem; flex: 0 0 auto; }
+.brand-asher svg { width: 2.2rem !important; height: auto; animation: none !important; }
+@media (max-width: 760px) {
+  .topbar-inner { gap: 8px; padding: 8px 12px; }
+  .topnav { order: 2; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  /* phone: keep the sticky bar compact at every text size (fixed px, not rem) */
+  .topnav .bar-btn { padding: 4px; font-size: 14px; min-height: 44px; justify-content: center; text-align: center; line-height: 1.15; }
+  .topbar-brand { order: 1; flex: 1 1 auto; min-width: 0; margin-left: 0; }
+  .topbar-brand .topbar-title { display: inline; width: auto; font-size: 16px; }
+  .brand-asher, .brand-asher svg { width: 34px !important; }
+  .textsize { order: 1; margin-left: 0; flex: 0 0 auto; }
+  .textsize .bar-btn { font-size: 16px !important; min-height: 44px; min-width: 44px; padding: 4px 10px; }
+}
