@@ -1141,8 +1141,12 @@ details.level > summary {
   padding: 20px 24px; min-height: 64px;
 }
 details.level > summary::-webkit-details-marker { display: none; }
-details.level > summary::after { content: '\25BC'; margin-left: auto; color: var(--deep-plum); font-size: 0.9rem; }
-details.level[open] > summary::after { content: '\25B2'; }
+details.level > summary::after {
+  content: 'Expand \25BC'; margin-left: auto; flex: 0 0 auto; white-space: nowrap;
+  color: var(--deep-plum); font-size: 0.9rem; font-weight: 700;
+  border: 2px solid var(--deep-plum); border-radius: 10px; padding: 4px 10px; background: #fff;
+}
+details.level[open] > summary::after { content: 'Collapse \25B2'; }
 details.level .lvl-num { background: #E6EFEA; color: var(--deep-plum); font-weight: 800; border-radius: 10px; padding: 4px 12px; font-size: 0.95rem; }
 details.level.current .lvl-num { background: var(--deep-plum); color: #fff; }
 details.level .lvl-title { font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.15rem; color: var(--deep-plum); }

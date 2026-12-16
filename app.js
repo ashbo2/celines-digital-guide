@@ -186,7 +186,7 @@ function viewLearn() {
         ${n ? '<span class="next-tag">Up next &#8594;</span>' : ''}</a>`;
     }).join('');
     const status = allDone ? '&#10003; Finished' : mi === curLevel ? 'You are here' : mi > curLevel ? 'Coming up' : `${done} of ${m.lessons.length} done`;
-    return `<details class="mod-card level ${mi === curLevel ? 'current' : ''}" ${mi === curLevel ? 'open' : ''}>
+    return `<details class="mod-card level ${mi === curLevel ? 'current' : ''}" open>
       <summary><span class="lvl-num">Level ${mi + 1}</span><span class="lvl-title">${esc(m.title)}</span><span class="lvl-status">${status}</span></summary>
       <div class="mod-intro">${m.intro}</div>
       ${items}
@@ -194,7 +194,7 @@ function viewLearn() {
   }).join('');
   return `<div class="page">
     <h1>All My Lessons</h1>
-    <p class="lead">The lessons go in order, each one building on the last. Click a level's name to open or close it.</p>
+    <p class="lead">The lessons go in order, each one building on the last. Click <strong>Collapse</strong> to hide a level's lessons, or <strong>Expand</strong> to show them again.</p>
     ${mods}
   </div>`;
 }
