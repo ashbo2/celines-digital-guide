@@ -186,16 +186,27 @@ function viewLearn() {
         ${n ? '<span class="next-tag">Up next &#8594;</span>' : ''}</a>`;
     }).join('');
     const status = allDone ? '&#10003; Finished' : mi === curLevel ? 'You are here' : mi > curLevel ? 'Coming up' : `${done} of ${m.lessons.length} done`;
-    return `<details class="mod-card level ${mi === curLevel ? 'current' : ''}" open>
+    return `<details class="mod-card level ${mi === curLevel ? 'current' : ''}" id="level-${mi + 1}" open>
       <summary><span class="lvl-num">Level ${mi + 1}</span><span class="lvl-title">${esc(m.title)}</span><span class="lvl-status">${status}</span></summary>
       <div class="mod-intro">${m.intro}</div>
       ${items}
     </details>`;
   }).join('');
-  return `<div class="page">
+  const side = GUIDE.modules.map((m, mi) => {
+    const allDone = m.lessons.every(l => isDone(l.id));
+    return `<button class="side-level ${mi === curLevel ? 'current' : ''}" data-action="jump-level" data-level="${mi + 1}">
+      <span class="sl-num">${allDone ? '&#10003;' : mi + 1}</span><span class="sl-title">${esc(m.title)}</span></button>`;
+  }).join('');
+  return `<div class="page learn-page">
     <h1>All My Lessons</h1>
     <p class="lead">The lessons go in order, each one building on the last. Click <strong>Collapse</strong> to hide a level's lessons, or <strong>Expand</strong> to show them again.</p>
-    ${mods}
+    <div class="learn-layout">
+      <nav class="level-side" aria-label="Jump to a level">
+        <div class="side-head">Jump to a level</div>
+        ${side}
+      </nav>
+      <div class="learn-main">${mods}</div>
+    </div>
   </div>`;
 }
 
@@ -372,6 +383,11 @@ document.addEventListener('click', e => {
   if (act === 'size-down') return changeSize(-1);
   if (act === 'size-up') return changeSize(1);
   if (act === 'read') return readPage();
+  if (act === 'jump-level') {
+    const d = document.getElementById('level-' + t.dataset.level);
+    if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    return;
+  }
   if (act === 'example') {
     const s = document.getElementById('task-search');
     if (s) { s.value = t.dataset.q; renderTaskResults(s.value); }
