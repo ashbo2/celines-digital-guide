@@ -30,7 +30,7 @@ GUIDE.addModule({
 <h4>"Oops, I left my call!" &mdash; how to get back</h4>
 <p>If you're on a call and the call screen disappears, don't worry. The call is still there. Look at the <strong>very top</strong> of the screen for a little <strong>green</strong> marker:</p>
 <div class="steps">
-  <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Most iPhones:</strong> the clock in the top-left corner sits inside a small <strong>green bubble</strong>, sometimes with a little phone. Or, on newer iPhones, the black pill-shaped area at the top-middle of the screen shows a <strong>green phone</strong> and a timer.</div></div>
+  <div class="step"><div class="step-num">1</div><div class="step-content"><strong>On your iPhone 16e:</strong> the clock in the <strong>top-left corner</strong> sits inside a small <strong>green bubble</strong>. That green bubble means "you're still on a call."<br><span style="color:var(--text-medium)">(On some other iPhones, it shows up instead as a green phone inside the black pill-shaped area at the top-middle of the screen.)</span></div></div>
   <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Tap that green marker.</strong> Your call screen comes right back, with the Speaker, Mute, and red End buttons.</div></div>
 </div>
 

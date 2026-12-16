@@ -321,7 +321,7 @@ GUIDE.addTasks([
     keywords: "call screen gone disappeared lost left call went home screen back to call hang up can't find end button multitask switch apps facetime",
     steps: [
       "Don't worry &mdash; the call is still going. Leaving the Phone app doesn't hang up.",
-      "Look at the <strong>very top</strong> of the screen for something <strong>green</strong>: a green bubble around the clock (top-left), or a green phone in the black pill at the top-middle.",
+      "Look at the <strong>top-left corner</strong> of the screen. On your iPhone 16e, the clock sits inside a <strong>green bubble</strong> while you're on a call. (Some other iPhones show a green phone in a black pill at the top-middle instead.)",
       "<strong>Tap the green marker.</strong> The call screen comes back, with Speaker, Mute, and the red End button.",
       "Or: slide your finger slowly up from the bottom edge and pause (or press the round Home button twice). Tap the <strong>Phone</strong> card.",
     ],

@@ -24,10 +24,10 @@ function asherSVG(pose = 'stand', size = 140) {
     phone:   { L: [[168, 343], [100, 316]], R: [[628, 420], [612, 322]] },
     pointup: { L: [[168, 343], [100, 316]], R: [[606, 330], [640, 150]] },
     shrug:   { L: [[176, 392], [118, 318]], R: [[548, 410], [624, 330]] },
-    hips:    { L: [[196, 404], [262, 452]], R: [[524, 420], [452, 460]] },
-    clap:    { L: [[236, 420], [344, 402]], R: [[488, 430], [376, 404]] },
+    hips:    { L: [[172, 406], [236, 456]], R: [[552, 424], [482, 462]] },
+    clap:    { L: [[176, 438], [344, 402]], R: [[536, 444], [376, 404]] },
     jump:    { L: [[132, 330], [96, 176]], R: [[600, 340], [640, 186]] },
-    text:    { L: [[244, 430], [330, 420]], R: [[486, 440], [400, 424]] },
+    text:    { L: [[170, 446], [322, 430]], R: [[552, 452], [412, 432]] },
     selfie:  { L: [[168, 343], [100, 316]], R: [[600, 330], [650, 210]] },
   };
 
@@ -43,9 +43,11 @@ function asherSVG(pose = 'stand', size = 140) {
   const armR = `<g class="asher-arm-r" style="transform-origin:${SH_R[0]}px ${SH_R[1]}px">${arm(SH_R, p.R)}${hand(ASHER_RHAND, WRIST_R0, [556, 401], p.R)}</g>`;
   let s = arm(SH_L, p.L);
   s += `<path d="${ASHER_BODY}" fill="${INK}" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>`;   // slightly thickened so it reads at small sizes
-  s += hand(ASHER_LHAND, WRIST_L0, [168, 343], p.L);
+  const handL = hand(ASHER_LHAND, WRIST_L0, [168, 343], p.L);
+  if (pose !== 'text') s += handL;
   // props held in front of the body go under the hands
-  if (pose === 'text') s += `<rect x="330" y="350" width="74" height="112" rx="12" fill="#FFFDF8" stroke="${INK}" stroke-width="6" transform="rotate(4 367 406)"/><path d="M346 382 h36 M346 400 h28 M346 418 h34" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`;
+  if (pose === 'text') s += `<rect x="330" y="350" width="74" height="112" rx="12" fill="${INK}" stroke="${INK}" stroke-width="6" transform="rotate(4 367 406)"/>`;
+  if (pose === 'text') s += handL;   // hands on top of the phone, so they visibly hold it
   s += armR;
   const tick = (x1, y1, x2, y2) => `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`;
   if (pose === 'wave') s += tick(684, 150, 704, 124) + tick(694, 196, 726, 190);
@@ -55,8 +57,8 @@ function asherSVG(pose = 'stand', size = 140) {
   if (pose === 'shrug') s += tick(80, 300, 60, 282) + tick(662, 312, 684, 296);
   if (pose === 'clap') s += tick(360, 360, 360, 336) + tick(322, 372, 304, 352) + tick(398, 372, 416, 352);
   if (pose === 'jump') s += tick(60, 150, 40, 126) + tick(676, 150, 696, 126) + tick(150, 690, 120, 690) + tick(600, 690, 630, 690) + tick(330, 700, 400, 700);
-  if (pose === 'selfie') s += `<rect x="634" y="128" width="44" height="78" rx="10" fill="#FFFDF8" stroke="${INK}" stroke-width="5.5" transform="rotate(12 656 167)"/><circle cx="656" cy="146" r="5" fill="${INK}"/>`;
-  if (pose === 'phone') s += `<rect x="592" y="246" width="40" height="72" rx="9" fill="#FFFDF8" stroke="${INK}" stroke-width="5.5" transform="rotate(-10 612 282)"/>`;
+  if (pose === 'selfie') s += `<rect x="634" y="128" width="44" height="78" rx="10" fill="${INK}" stroke="${INK}" stroke-width="5.5" transform="rotate(12 656 167)"/>`;
+  if (pose === 'phone') s += `<rect x="592" y="246" width="40" height="72" rx="9" fill="${INK}" stroke="${INK}" stroke-width="5.5" transform="rotate(-10 612 282)"/>`;
   if (pose === 'point' || pose === 'present') { const [el, wr] = p.R; const a = Math.atan2(wr[1] - el[1], wr[0] - el[0]); s += tick(wr[0] + 26 * Math.cos(a), wr[1] + 26 * Math.sin(a), wr[0] + 52 * Math.cos(a), wr[1] + 52 * Math.sin(a)); }
   if (pose === 'jump') s = `<g transform="translate(0 -40)">${s}</g>`;
   const vb = [-10, -70, 750, 790];
