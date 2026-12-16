@@ -51,6 +51,9 @@ GUIDE.setLevels([
       "m6-scams": "Be careful with surprise emails that rush you, scare you, or ask for information.",
       "m6-phonescams": "If a call or text surprises you, rushes you, and asks for money or a code, it's a scam. Hang up.",
       "m6-popups": "Some pop-up boxes are normal, but any pop-up that tells you to call a number is a scam.",
+      "m6-family-scams": "A voice that sounds like family isn't proof. Hang up and call them yourself, and use a family code word.",
+      "m6-romance": "If someone you've never met in person asks you for money, it's a scam, no matter the story.",
+      "m6-shopping-safe": "Type the store's address yourself, check stores you don't know, and pay with a credit card if you can.",
     } },
 
   { title: "Your iPhone",
@@ -63,6 +66,7 @@ GUIDE.setLevels([
       "m4-phone": "Put family in your Favorites, and let calls from numbers you don't know go to voicemail.",
       "m4-texting": "Texts live in the Messages app: type in the box at the bottom and tap the up arrow to send. The + button adds photos.",
       "m4-facetime": "FaceTime is a video call between Apple devices. Start one from a text conversation by tapping the video camera.",
+      "m4-camera": "The Camera app takes pictures; the Photos app keeps them. The Share button sends a picture by text or email.",
       "m4-notifications": "Notifications are little messages from your apps. You can choose which apps may send them.",
       "m4-apps-vs-web": "Many companies have both an app and a website. They're two doors into the same place.",
       "m4-controlcenter": "Swipe down from the top-right corner for quick switches like Wi-Fi and the flashlight.",
@@ -95,5 +99,6 @@ GUIDE.setLevels([
       "m2-settings": "The search box finds any setting. Just type what you want to change.",
       "m6-storage": "When your device is full, delete old photos, videos, and apps you don't use.",
       "m6-help": "It's always okay to ask for help. A screenshot shows family exactly what you see.",
+      "m6-planning": "You can choose, ahead of time, which family members are allowed to help with your accounts.",
     } },
 ]);

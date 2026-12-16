@@ -370,6 +370,26 @@ GUIDE.addTasks([
     ],
     lessons: ["m4-texting"] },
 
+  { id: "take-photo", group: "Your iPhone", icon: "&#128247;", title: "Take a picture or video",
+    keywords: "camera photo picture take snap video record selfie shutter",
+    steps: [
+      "Open the gray <strong>Camera</strong> app. (From the Lock Screen, you can also just <strong>swipe left</strong>.)",
+      "Point the phone and tap the <strong>big white circle</strong> at the bottom. You can also press a <strong>volume button</strong>.",
+      "<strong>Video:</strong> swipe to <strong>Video</strong> above the button; the button turns red. Tap to start, tap again to stop.",
+      "<strong>Selfie:</strong> tap the <strong>two curved arrows</strong> (bottom-right) to use the front camera.",
+    ],
+    lessons: ["m4-camera"] },
+
+  { id: "find-photo", group: "Your iPhone", icon: "&#127804;", title: "Find, send, or delete a picture",
+    keywords: "photos pictures find look see album gallery library share send email text delete trash recover recently deleted",
+    steps: [
+      "Open the <strong>Photos</strong> app (the colorful flower) and tap <strong>Library</strong>. The newest pictures are at the <strong>bottom</strong>.",
+      "Tap a picture to see it big; swipe left or right for the next one.",
+      "<strong>To send it:</strong> tap the <strong>Share</strong> button (square with an up arrow), then <strong>Messages</strong> or <strong>Mail</strong>.",
+      "<strong>To delete it:</strong> tap the <strong>trash can</strong>. Changed your mind? Tap <strong>Collections</strong> &rarr; <strong>Recently Deleted</strong> &rarr; open it &rarr; <strong>Recover</strong> (within about 30 days).",
+    ],
+    lessons: ["m4-camera"] },
+
   { id: "call-family", group: "Your iPhone", icon: "&#11088;", title: "Call family quickly (Favorites)",
     keywords: "favorites call ari anijke asher phone contacts speed dial",
     steps: [
@@ -448,6 +468,47 @@ GUIDE.addTasks([
       "Real warnings never ask you to call a phone number.",
     ],
     lessons: ["m6-popups"] },
+
+  { id: "family-emergency", group: "Staying safe", icon: "&#128106;", title: "A caller says a family member is in trouble",
+    keywords: "grandparent grandson granddaughter grandchild jail bail accident emergency voice clone sounds like family code word lawyer police money",
+    steps: [
+      "<strong>Don't send any money</strong> or gift cards while you're on that call.",
+      "Ask: <strong>\"What's our code word?\"</strong> If they can't say it, it isn't family.",
+      "<strong>Hang up</strong>, then call that person yourself using the number saved in your phone.",
+      "Can't reach them? Call Ari, Anijke, or Asher, even if the caller said \"don't tell anyone.\"",
+    ],
+    warn: "Computers can now copy a person's voice. A voice that sounds exactly like family is not proof.",
+    lessons: ["m6-family-scams"] },
+
+  { id: "online-friend-money", group: "Staying safe", icon: "&#128148;", title: "An online friend is asking me for money",
+    keywords: "romance friend boyfriend girlfriend facebook stranger met online wrong number text lonely money help investment",
+    steps: [
+      "If you've <strong>never met them in person</strong>, don't send money. It's a scam, no matter the story.",
+      "Stop writing back. You don't owe an explanation.",
+      "Tell Ari, Anijke, or Asher about it. It's hard to spot from the inside.",
+      "Block them: in Messages, tap their name at the top, scroll down, and tap <strong>Block Caller</strong>.",
+    ],
+    lessons: ["m6-romance"] },
+
+  { id: "store-real", group: "Staying safe", icon: "&#128717;&#65039;", title: "Is this online store real?",
+    keywords: "fake store website shop shopping ad facebook deal too good price scam legit real buy online safe",
+    steps: [
+      "Don't tap the ad. Type the store's address yourself, or search for it on Google.",
+      "Search the store's name plus the word <strong>scam</strong> and see what others say.",
+      "If it only takes gift cards, Zelle, wire transfers, or Bitcoin, it's fake.",
+      "Pay with a credit card if you can, and keep the confirmation email.",
+    ],
+    lessons: ["m6-shopping-safe"] },
+
+  { id: "planning-ahead", group: "Staying safe", icon: "&#129309;", title: "Let family help with my accounts if I need it",
+    keywords: "recovery contact legacy contact locked out forgot apple password proxy myuclahealth family access emergency death after I die estate plan",
+    steps: [
+      "<strong>iPhone Recovery Contact:</strong> Settings &rarr; your name &rarr; Sign-In &amp; Security &rarr; Recovery Contacts &rarr; Add Recovery Contact.",
+      "<strong>Legacy Contact</strong> (for photos and messages, someday): Settings &rarr; your name &rarr; Sign-In &amp; Security &rarr; Legacy Contact.",
+      "<strong>myUCLAhealth:</strong> Your Menu &rarr; Sharing &rarr; Share My Record. Or ask your doctor's office.",
+      "Tell one or two family members where your password notebook is kept.",
+    ],
+    lessons: ["m6-planning"] },
 
   { id: "find-phone-number", group: "Staying safe", icon: "&#9742;&#65039;", title: "Find a company's real phone number",
     keywords: "phone number contact customer service call company real number",

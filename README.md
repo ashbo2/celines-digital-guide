@@ -14,6 +14,7 @@ A training site and reference guide for using a computer and iPhone confidently.
 | `content/levels.js` | **The learning path**: 8 levels, the order of lessons in each, and each lesson's one-sentence "big idea" |
 | `content/iphone-talk.js` | iPhone calls, texting, FaceTime, and switching between apps (with pretend-phone `.phone-frame` practice screens) |
 | `content/foundations.js` | Level 1 lessons (the basic concepts, written extra simply) |
+| `content/more.js` | Camera & Photos, family-emergency scams, online "friends" asking for money, shopping safely, planning ahead (added Dec 2026, topics from Cyber-Seniors' guide list) |
 | `content/start-here.js` … `content/safety.js` | All other lessons (where they appear is set by `levels.js`, not by file) |
 | `content/tasks.js` | "How do I…?" quick-help cards |
 | `content/pages.js` | My Accounts, Help & Resources, and the Cheat Sheet |

@@ -1368,3 +1368,12 @@ details.level { scroll-margin-top: 96px; }
   .textsize { order: 1; margin-left: 0; flex: 0 0 auto; }
   .textsize .bar-btn { font-size: 16px !important; min-height: 44px; min-width: 44px; padding: 4px 10px; }
 }
+
+/* Pretend Camera screen (Can you spot it?) */
+.pf-viewfinder { height: 210px; border-radius: 14px; background: linear-gradient(160deg,#6E8F73,#3E5B45); display: flex; align-items: center; justify-content: center; font-size: 4rem; margin-bottom: 12px; }
+.pf-modes { display: flex; justify-content: center; gap: 18px; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px; color: #ccc; }
+.pf-modes strong { color: #FFD60A; }
+.pf-camrow { display: flex; align-items: center; justify-content: space-between; padding: 0 10px; }
+.pf-thumb { width: 46px; height: 46px; border-radius: 8px; background: #fff !important; border: 2px solid #888 !important; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+.pf-shutter { width: 72px; height: 72px; border-radius: 50% !important; padding: 0 !important; background: #fff !important; border: 5px solid #2B2B2E !important; box-shadow: 0 0 0 4px #fff; }
+.pf-flip { width: 46px; height: 46px; border-radius: 50% !important; padding: 0 !important; background: rgba(255,255,255,0.18) !important; border: 0; font-size: 1.4rem; }
